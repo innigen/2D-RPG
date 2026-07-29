@@ -1,3 +1,8 @@
 [gd_scene format=3 uid="uid://debl7evae4yuu"]
 
+[ext_resource type="Script" uid="uid://boe10i4gws7w4" path="res://Scripts/attributes.gd" id="1_0ehpy"]
+
 [node name="DevLevel" type="Node2D" unique_id=1003011535]
+
+[node name="TestDummy" type="CharacterBody2D" parent="." unique_id=1853208041]
+script = ExtResource("1_0ehpy")

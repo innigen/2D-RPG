@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://mjq1pl62r3og"]
 
-[ext_resource type="Texture2D" uid="uid://bihseq6wd4aho" path="res://Characters/assets/left_raw_lineart.png" id="1_853f1"]
-[ext_resource type="Texture2D" uid="uid://bcw0ja56avhia" path="res://Characters/assets/right_raw_lineart.png" id="2_8saeu"]
+[ext_resource type="Texture2D" uid="uid://bihseq6wd4aho" path="res://Characters/assets/MainMenu/left_raw_lineart.png" id="1_853f1"]
+[ext_resource type="Texture2D" uid="uid://bcw0ja56avhia" path="res://Characters/assets/MainMenu/right_raw_lineart.png" id="2_8saeu"]
 
 [node name="Nothing" type="Control" unique_id=1193909926]
 layout_mode = 3
@@ -45,14 +45,18 @@ offset_bottom = 50.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=1020455712]
+[node name="New Game" type="Button" parent="VBoxContainer" unique_id=1020455712]
 layout_mode = 2
 text = "New Game"
 
-[node name="Button2" type="Button" parent="VBoxContainer" unique_id=1038884547]
+[node name="Continue" type="Button" parent="VBoxContainer" unique_id=573881756]
+layout_mode = 2
+text = "Continue"
+
+[node name="Options" type="Button" parent="VBoxContainer" unique_id=1038884547]
 layout_mode = 2
 text = "Options"
 
-[node name="Button3" type="Button" parent="VBoxContainer" unique_id=1672154603]
+[node name="Exit" type="Button" parent="VBoxContainer" unique_id=1672154603]
 layout_mode = 2
 text = "Exit"
