@@ -4,5 +4,11 @@
 
 [node name="DevLevel" type="Node2D" unique_id=1003011535]
 
-[node name="TestDummy" type="CharacterBody2D" parent="." unique_id=1853208041]
+[node name="OldKnight" type="CharacterBody2D" parent="." unique_id=1853208041]
 script = ExtResource("1_0ehpy")
+character_name = "OldKnight"
+Classification = "Guardsmen"
+Strength = 11
+Armor = 9
+Faith = 8
+Agility = 9
