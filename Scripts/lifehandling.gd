@@ -8,7 +8,6 @@ var CurrentBody: int
 @onready var attributes: Attributes = owner.get_node("Attributes")
 
 func _ready() -> void:
-	attributes = owner.get_node("Attributes")
 	## Below likely needs to be changed - do not want max body in every fight
 	CurrentBody = attributes.MaxBody
 
