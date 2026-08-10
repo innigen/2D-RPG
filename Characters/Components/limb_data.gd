@@ -3,5 +3,3 @@ class_name LimbComponent
 
 
 @export var LimbSprite: Texture2D
-	
-	
