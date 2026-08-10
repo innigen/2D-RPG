@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dd5td44twr1ua"]
+
+[ext_resource type="Script" uid="uid://b0vtkek2cxl4y" path="res://Characters/Components/limb_manager.gd" id="1_1di7j"]
+
+[node name="LimbManager" type="Node2D" unique_id=393715566]
+script = ExtResource("1_1di7j")
