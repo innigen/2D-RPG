@@ -1,3 +1,15 @@
 [gd_scene format=3 uid="uid://bjn0hwqeymidw"]
 
+[ext_resource type="PackedScene" uid="uid://glktow0qs16e" path="res://Characters/Components/Attributes.tscn" id="1_21wl7"]
+[ext_resource type="PackedScene" uid="uid://cyuhigp3twyrn" path="res://Characters/Components/LimbData.tscn" id="2_65moh"]
+[ext_resource type="PackedScene" uid="uid://b5rlhm6h1dc4h" path="res://Characters/Components/Inventory.tscn" id="3_n1is4"]
+[ext_resource type="Texture2D" uid="uid://byn20fklcpb24" path="res://Characters/assets/MGs/Monster Girls Sprite Collection for Rpg Maker Mz-Mv/Faces/Jinn_girl_sad_face.png" id="4_65moh"]
+
 [node name="TestCharacter" type="Node2D" unique_id=2099030035]
+
+[node name="Attributes" parent="." unique_id=1281409823 instance=ExtResource("1_21wl7")]
+
+[node name="Inventory" parent="." unique_id=418718477 instance=ExtResource("3_n1is4")]
+
+[node name="LimbData" parent="." unique_id=811744382 instance=ExtResource("2_65moh")]
+LimbSprite = ExtResource("4_65moh")
