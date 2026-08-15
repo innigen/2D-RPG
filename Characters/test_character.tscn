@@ -15,17 +15,17 @@
 [node name="Inventory" parent="." unique_id=418718477 instance=ExtResource("3_n1is4")]
 
 [node name="LimbManager" parent="." unique_id=393715566 node_paths=PackedStringArray("root_limb") instance=ExtResource("3_4crgk")]
-position = Vector2(-1, 180)
-root_limb = NodePath("../LimbData")
-align_limbs = true
+position = Vector2(0, 180)
+root_limb = NodePath("LimbData")
 
-[node name="LimbData" parent="." unique_id=811744382 instance=ExtResource("2_65moh")]
+[node name="LimbData" parent="LimbManager" unique_id=811744382 instance=ExtResource("2_65moh")]
+position = Vector2(1, -180)
 limb_sprite = ExtResource("4_65moh")
 
-[node name="LimbData2" parent="." unique_id=940744361 instance=ExtResource("2_65moh")]
-position = Vector2(-228.80466, -15.175818)
+[node name="LimbData2" parent="LimbManager" unique_id=940744361 instance=ExtResource("2_65moh")]
+position = Vector2(-205, -180)
 limb_sprite = ExtResource("6_4gdo8")
 
-[node name="LimbData3" parent="." unique_id=2016355268 instance=ExtResource("2_65moh")]
-position = Vector2(170.60565, 4.062039)
+[node name="LimbData3" parent="LimbManager" unique_id=2016355268 instance=ExtResource("2_65moh")]
+position = Vector2(196.98088, -158.6047)
 limb_sprite = ExtResource("7_b2d7c")

@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bihseq6wd4aho" path="res://Assets/MainMenu/left_raw_lineart.png" id="1_853f1"]
 [ext_resource type="Texture2D" uid="uid://bcw0ja56avhia" path="res://Assets/MainMenu/right_raw_lineart.png" id="2_8saeu"]
 
-[node name="Nothing" type="Control" unique_id=1193909926]
+[node name="Root" type="Control" unique_id=1193909926]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

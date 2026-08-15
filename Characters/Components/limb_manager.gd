@@ -2,6 +2,7 @@
 extends Node2D
 class_name LimbManager
 
+
 @export_category("Limb Manager")
 
 @export var root_limb: LimbComponent
@@ -12,18 +13,26 @@ class_name LimbManager
 
 		if value and is_inside_tree():
 			align_all_limbs()
-
-
-func _ready() -> void:
-	if Engine.is_editor_hint():
-		align_all_limbs()
+			align_limbs = false
 
 
 func align_all_limbs() -> void:
 	if not is_instance_valid(root_limb):
+		push_warning("LimbManager: No root limb has been assigned.")
+		return
+
+	if not is_instance_valid(root_limb.sprite):
+		push_warning("LimbManager: Root limb has no Sprite2D.")
+		return
+
+	if root_limb.sprite.texture == null:
+		push_warning("LimbManager: Root limb has no sprite texture.")
 		return
 
 	var character := get_parent()
+
+	if character == null:
+		return
 
 	for child in character.get_children():
 		if child is LimbComponent and child != root_limb:
@@ -31,36 +40,53 @@ func align_all_limbs() -> void:
 
 
 func align_limb_to_root(limb: LimbComponent) -> void:
+	if not is_instance_valid(limb.sprite):
+		return
+
 	if limb.sprite.texture == null:
 		return
 
-	if root_limb.sprite.texture == null:
+	# Determine which direction the limb is from the root.
+	var direction := limb.global_position - root_limb.global_position
+
+	if direction.length_squared() < 0.001:
 		return
 
-	var direction := (
-		limb.global_position - root_limb.global_position
-	).normalized()
+	direction = direction.normalized()
 
-	if direction == Vector2.ZERO:
-		return
+	# Find how far the edge of each sprite is from its center
+	# in the direction of the other sprite.
+	var root_extent := get_sprite_extent(
+		root_limb.sprite,
+		direction
+	)
 
-	var root_rect := root_limb.sprite.get_rect()
-	var limb_rect := limb.sprite.get_rect()
+	var limb_extent := get_sprite_extent(
+		limb.sprite,
+		-direction
+	)
 
-	var root_extent := get_rect_extent(root_rect, direction)
-	var limb_extent := get_rect_extent(limb_rect, -direction)
+	# Distance required for the two edges to touch.
+	var required_distance := root_extent + limb_extent
 
-	var distance := root_extent + limb_extent
-
+	# Move the limb into position.
 	limb.global_position = (
-		root_limb.global_position + direction * distance
+		root_limb.global_position
+		+ direction * required_distance
 	)
 
 
-func get_rect_extent(rect: Rect2, direction: Vector2) -> float:
-	var half_size := rect.size * 0.5
+func get_sprite_extent(
+	sprite: Sprite2D,
+	direction: Vector2
+) -> float:
+
+	var rect := sprite.get_rect()
+
+	var half_width := rect.size.x * 0.5
+	var half_height := rect.size.y * 0.5
 
 	return (
-		abs(direction.x) * half_size.x
-		+ abs(direction.y) * half_size.y
+		abs(direction.x) * half_width
+		+ abs(direction.y) * half_height
 	)
