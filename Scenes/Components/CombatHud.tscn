@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bsdmxpmv88k0"]
+
+[ext_resource type="Script" uid="uid://ba4yrg7dswui2" path="res://Scripts/combat_hud.gd" id="1_cm2kf"]
+
+[node name="CombatHUD" type="CanvasLayer" unique_id=43019002]
+script = ExtResource("1_cm2kf")
+
+[node name="Interface" type="Control" parent="." unique_id=990191252]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SelectedLimbName" type="RichTextLabel" parent="Interface" unique_id=1324614735]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+scroll_active = false
+shortcut_keys_enabled = false
+
+[node name="PanelContainer" type="PanelContainer" parent="Interface" unique_id=149269561]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Interface/PanelContainer" unique_id=369061486]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Interface/PanelContainer/HBoxContainer" unique_id=2111283076]
+layout_mode = 2
+
+[node name="MenuButton" type="MenuButton" parent="Interface/PanelContainer/HBoxContainer" unique_id=1937594696]
+layout_mode = 2
+
+[node name="MenuButton2" type="MenuButton" parent="Interface/PanelContainer/HBoxContainer" unique_id=992032846]
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="Interface/PanelContainer/HBoxContainer" unique_id=1715221446]
+layout_mode = 2
+
+[node name="HideUI" type="TextureButton" parent="." unique_id=429327501]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="pressed" from="HideUI" to="." method="_on_hide_ui_pressed"]

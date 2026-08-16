@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://cyuhigp3twyrn"]
-
-[ext_resource type="Script" uid="uid://b042c6t4006ye" path="res://Characters/Components/limb_data.gd" id="1_gepo1"]
-
-[node name="LimbData" type="Node2D" unique_id=811744382]
-script = ExtResource("1_gepo1")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1902775359]

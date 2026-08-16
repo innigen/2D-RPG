@@ -1,20 +1,25 @@
 [gd_scene format=3 uid="uid://mjq1pl62r3og"]
 
+[ext_resource type="Script" uid="uid://bx7r11db0qo28" path="res://Scripts/MainMenu.gd" id="1_8saeu"]
 [ext_resource type="Texture2D" uid="uid://bihseq6wd4aho" path="res://Assets/MainMenu/left_raw_lineart.png" id="1_853f1"]
 [ext_resource type="Texture2D" uid="uid://bcw0ja56avhia" path="res://Assets/MainMenu/right_raw_lineart.png" id="2_8saeu"]
 
-[node name="Root" type="Control" unique_id=1193909926]
+[node name="MainMenu" type="Control" unique_id=1193909926]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_8saeu")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=312936841]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
+offset_top = -249.0
+offset_right = 600.0
+offset_bottom = 303.0
 grow_vertical = 2
 texture = ExtResource("1_853f1")
 metadata/_edit_use_anchors_ = true
@@ -26,6 +31,8 @@ anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -600.0
+offset_top = -249.0
+offset_bottom = 303.0
 grow_horizontal = 0
 grow_vertical = 2
 texture = ExtResource("2_8saeu")
@@ -60,3 +67,5 @@ text = "Options"
 [node name="Exit" type="Button" parent="VBoxContainer" unique_id=1672154603]
 layout_mode = 2
 text = "Exit"
+
+[connection signal="pressed" from="VBoxContainer/New Game" to="." method="_on_new_game_pressed"]

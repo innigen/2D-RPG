@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ssq8doxamh4a"]
+
+[ext_resource type="Script" uid="uid://boi52xu7vvve4" path="res://Scripts/combat_encounter.gd" id="1_624dy"]
+[ext_resource type="PackedScene" uid="uid://bsdmxpmv88k0" path="res://Scenes/Components/CombatHud.tscn" id="2_adgrf"]
+
+[node name="CombatEncounter" type="Node2D" unique_id=566790541]
+script = ExtResource("1_624dy")
+
+[node name="BattleBackground" type="Sprite2D" parent="." unique_id=1918935089]
+scale = Vector2(0.645, 0.645)
+centered = false
+
+[node name="PlayerParty" type="Node2D" parent="." unique_id=693040441]
+
+[node name="MainPlayer" type="Marker2D" parent="PlayerParty" unique_id=1829317248]
+position = Vector2(128, 648)
+
+[node name="SecondMember" type="Marker2D" parent="PlayerParty" unique_id=208372517]
+position = Vector2(320, 648)
+
+[node name="ThirdMember" type="Marker2D" parent="PlayerParty" unique_id=615193271]
+position = Vector2(768, 648)
+
+[node name="FourthMember" type="Marker2D" parent="PlayerParty" unique_id=871382595]
+position = Vector2(1024, 648)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1853810046]
+
+[node name="EnemyPlacement" type="Marker2D" parent="Enemies" unique_id=1218431517]
+position = Vector2(576, 448)
+
+[node name="EnemyPlacement2" type="Marker2D" parent="Enemies" unique_id=1282625057]
+position = Vector2(576, 192)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=993623643]
+
+[node name="CombatHUD" parent="." unique_id=43019002 instance=ExtResource("2_adgrf")]

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cvv77pbkho2yl"]
+
+[ext_resource type="Script" uid="uid://68ulaljx051c" path="res://Scripts/test_character_2ow.gd" id="1_557dr"]
+[ext_resource type="Texture2D" uid="uid://dywl58nym2m3p" path="res://Characters/assets/MGs/Monster Girls Sprite Collection for Rpg Maker Mz-Mv/Big sprites/Minotaur_girl.png" id="1_x6evx"]
+[ext_resource type="PackedScene" uid="uid://c3bnxbkfdc85m" path="res://Scenes/Encounters/MinotaurTest.tscn" id="2_24waq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ypel"]
+size = Vector2(320, 744)
+
+[node name="TestCharacter2ow" type="Node2D" unique_id=422775668]
+script = ExtResource("1_557dr")
+encounter_scene = ExtResource("2_24waq")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1061493382]
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=196382356]
+texture = ExtResource("1_x6evx")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=800459709]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=522869438]
+position = Vector2(8, 4)
+shape = SubResource("RectangleShape2D_1ypel")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

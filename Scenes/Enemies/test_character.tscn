@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bjn0hwqeymidw"]
+
+[ext_resource type="PackedScene" uid="uid://glktow0qs16e" path="res://Scenes/Components/Attributes.tscn" id="1_21wl7"]
+[ext_resource type="PackedScene" uid="uid://cyuhigp3twyrn" path="res://Scenes/Components/LimbData.tscn" id="2_65moh"]
+[ext_resource type="PackedScene" uid="uid://dd5td44twr1ua" path="res://Scenes/Components/LimbManager.tscn" id="3_4crgk"]
+[ext_resource type="PackedScene" uid="uid://b5rlhm6h1dc4h" path="res://Scenes/Components/Inventory.tscn" id="3_n1is4"]
+[ext_resource type="Texture2D" uid="uid://bbi1nmxvdfdwj" path="res://Characters/assets/MGs/Monster Girls Sprite Collection for Rpg Maker Mz-Mv/Mob sprites/Kraken_girl_mob.png" id="4_65moh"]
+[ext_resource type="Texture2D" uid="uid://dn45164gj6n7w" path="res://Characters/assets/MGs/Monster Girls Sprite Collection for Rpg Maker Mz-Mv/Mob sprites/Dragon_girl_mob.png" id="6_4gdo8"]
+[ext_resource type="Texture2D" uid="uid://b78efb7rc7e08" path="res://Characters/assets/MGs/Monster Girls Sprite Collection for Rpg Maker Mz-Mv/Mob sprites/Demon_girl_mob.png" id="7_b2d7c"]
+
+[node name="TestCharacter" type="Node2D" unique_id=2099030035]
+
+[node name="Attributes" parent="." unique_id=1281409823 instance=ExtResource("1_21wl7")]
+
+[node name="Inventory" parent="." unique_id=418718477 instance=ExtResource("3_n1is4")]
+
+[node name="LimbManager" parent="." unique_id=393715566 node_paths=PackedStringArray("root_limb") instance=ExtResource("3_4crgk")]
+position = Vector2(0, 180)
+root_limb = NodePath("LimbData")
+
+[node name="LimbData" parent="LimbManager" unique_id=811744382 instance=ExtResource("2_65moh")]
+position = Vector2(1, -180)
+limb_sprite = ExtResource("4_65moh")
+
+[node name="LimbData2" parent="LimbManager" unique_id=940744361 instance=ExtResource("2_65moh")]
+position = Vector2(-220.518, -170.15475)
+limb_sprite = ExtResource("6_4gdo8")
+
+[node name="LimbData3" parent="LimbManager" unique_id=2016355268 instance=ExtResource("2_65moh")]
+position = Vector2(183.07669, -191.11919)
+limb_sprite = ExtResource("7_b2d7c")

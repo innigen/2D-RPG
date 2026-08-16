@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://brq26evy8umjj"]
+
+[ext_resource type="PackedScene" uid="uid://glktow0qs16e" path="res://Scenes/Components/Attributes.tscn" id="1_b58yb"]
+[ext_resource type="PackedScene" uid="uid://b5rlhm6h1dc4h" path="res://Scenes/Components/Inventory.tscn" id="2_ey3wb"]
+[ext_resource type="PackedScene" uid="uid://dd5td44twr1ua" path="res://Scenes/Components/LimbManager.tscn" id="3_age3e"]
+[ext_resource type="PackedScene" uid="uid://cyuhigp3twyrn" path="res://Scenes/Components/LimbData.tscn" id="4_4io1u"]
+[ext_resource type="Texture2D" uid="uid://f1fyewupfwrd" path="res://Characters/assets/MGs/BodyParts/Minotaur/minotaur_girl_torso.png" id="5_t10ho"]
+[ext_resource type="Texture2D" uid="uid://d4m5apml2kq0h" path="res://Characters/assets/MGs/BodyParts/Minotaur/minotaur_girl_head.png" id="6_4p50t"]
+[ext_resource type="Texture2D" uid="uid://0c48x28ev54j" path="res://Characters/assets/MGs/BodyParts/Minotaur/minotaur_girl_arms.png" id="7_hy0ru"]
+[ext_resource type="Texture2D" uid="uid://b1gr10pvxs88t" path="res://Characters/assets/MGs/BodyParts/Minotaur/minotaur_girl_leg_L.png" id="8_p5nvy"]
+[ext_resource type="Texture2D" uid="uid://c0udunl3whav5" path="res://Characters/assets/MGs/BodyParts/Minotaur/minotaur_girl_leg_R.png" id="9_lvhf0"]
+
+[node name="TestCharacter2" type="Node2D" unique_id=1263682709]
+
+[node name="Attributes" parent="." unique_id=1281409823 instance=ExtResource("1_b58yb")]
+Strength = 15
+Faith = 1
+Agility = 7
+
+[node name="Inventory" parent="." unique_id=418718477 instance=ExtResource("2_ey3wb")]
+
+[node name="LimbManager" parent="." unique_id=393715566 node_paths=PackedStringArray("root_limb") instance=ExtResource("3_age3e")]
+root_limb = NodePath("Torso")
+
+[node name="Torso" parent="LimbManager" unique_id=811744382 instance=ExtResource("4_4io1u")]
+limb_sprite = ExtResource("5_t10ho")
+max_health = 180
+is_vital = true
+display_name = "Torso"
+
+[node name="Head" parent="LimbManager" unique_id=1891695907 instance=ExtResource("4_4io1u")]
+position = Vector2(2, 0)
+limb_sprite = ExtResource("6_4p50t")
+max_health = 65
+is_vital = true
+display_name = "Head"
+
+[node name="Arms" parent="LimbManager" unique_id=1458170817 instance=ExtResource("4_4io1u")]
+limb_sprite = ExtResource("7_hy0ru")
+max_health = 110
+display_name = "Arms"
+
+[node name="LLeg" parent="LimbManager" unique_id=1172607950 instance=ExtResource("4_4io1u")]
+position = Vector2(2, 0)
+limb_sprite = ExtResource("8_p5nvy")
+max_health = 100
+display_name = "Left Leg"
+
+[node name="RLeg" parent="LimbManager" unique_id=224888551 instance=ExtResource("4_4io1u")]
+position = Vector2(2, 0)
+limb_sprite = ExtResource("9_lvhf0")
+max_health = 100
+display_name = "Right Leg"
