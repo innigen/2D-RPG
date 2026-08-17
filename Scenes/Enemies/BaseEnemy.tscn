@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://7xaad8g262s2"]
+
+[ext_resource type="PackedScene" uid="uid://glktow0qs16e" path="res://Scenes/Components/Attributes.tscn" id="1_3kqih"]
+[ext_resource type="PackedScene" uid="uid://b5rlhm6h1dc4h" path="res://Scenes/Components/Inventory.tscn" id="2_h8b0u"]
+[ext_resource type="PackedScene" uid="uid://dd5td44twr1ua" path="res://Scenes/Components/LimbManager.tscn" id="3_425oj"]
+[ext_resource type="PackedScene" uid="uid://cyuhigp3twyrn" path="res://Scenes/Components/LimbData.tscn" id="4_iocll"]
+
+[node name="BaseEnemy" type="Node2D" unique_id=519462096]
+
+[node name="Attributes" parent="." unique_id=1281409823 instance=ExtResource("1_3kqih")]
+
+[node name="Inventory" parent="." unique_id=418718477 instance=ExtResource("2_h8b0u")]
+
+[node name="LimbManager" parent="." unique_id=393715566 instance=ExtResource("3_425oj")]
+
+[node name="LimbData" parent="LimbManager" unique_id=811744382 instance=ExtResource("4_iocll")]
+
+[node name="LimbData2" parent="LimbManager" unique_id=593503626 instance=ExtResource("4_iocll")]
+
+[node name="LimbData3" parent="LimbManager" unique_id=1289470464 instance=ExtResource("4_iocll")]

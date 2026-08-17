@@ -21,11 +21,15 @@ root_limb = NodePath("LimbData")
 [node name="LimbData" parent="LimbManager" unique_id=811744382 instance=ExtResource("2_65moh")]
 position = Vector2(1, -180)
 limb_sprite = ExtResource("4_65moh")
+is_vital = true
+display_name = "Alien Girl"
 
 [node name="LimbData2" parent="LimbManager" unique_id=940744361 instance=ExtResource("2_65moh")]
 position = Vector2(-220.518, -170.15475)
 limb_sprite = ExtResource("6_4gdo8")
+display_name = "Dragon Girl"
 
 [node name="LimbData3" parent="LimbManager" unique_id=2016355268 instance=ExtResource("2_65moh")]
 position = Vector2(183.07669, -191.11919)
 limb_sprite = ExtResource("7_b2d7c")
+display_name = "Imp Girl"

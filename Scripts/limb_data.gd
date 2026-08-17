@@ -20,27 +20,24 @@ class_name LimbComponent
 ## VARIABLES----------------------
 var current_health: int = -1
 
+
 ## SIGNALS----------------------
 signal selected(limb: LimbComponent)
+signal health_changed(limb: LimbComponent, current_health:int, max_health: int)
+signal destroyed(limb: LimbComponent)
 
 
 ## FUNCTIONS----------------------
 func _ready() -> void:
 	sprite.texture = limb_sprite
-	current_health = max_health
 	_sync_hitbox_to_sprite()
 
 ## First time combat instance
 func initialize_as_new() -> void:
 	current_health = max_health
-
-## Further combat instances
-func load_health(saved_health: int) -> void:
-	current_health = clampi(saved_health, 0, max_health)
+	
 
 func _sync_hitbox_to_sprite() -> void:
-	if sprite.texture == null:
-		return
 
 	var shape := collision_shape.shape as RectangleShape2D
 
@@ -52,7 +49,6 @@ func _sync_hitbox_to_sprite() -> void:
 	limb_area.rotation = sprite.rotation
 	limb_area.scale = sprite.scale
 
-
-func _on_target_area_input_event(_viewport: Node, event: InputEvent, _shape_index: int) -> void:
+func _on_limb_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		selected.emit(self)

@@ -42,9 +42,6 @@ func align_all_limbs() -> void:
 
 	var character := get_children()
 
-	if character == null:
-		return
-
 	for child in character:
 		if child is LimbComponent and child != root_limb:
 			align_limb_to_root(child)

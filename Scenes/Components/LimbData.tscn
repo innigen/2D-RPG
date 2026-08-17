@@ -7,7 +7,6 @@ resource_local_to_scene = true
 
 [node name="LimbData" type="Node2D" unique_id=811744382]
 script = ExtResource("1_gepo1")
-display_name = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1902775359]
 
@@ -15,3 +14,5 @@ display_name = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LimbArea" unique_id=624503172]
 shape = SubResource("RectangleShape2D_1ypel")
+
+[connection signal="input_event" from="LimbArea" to="." method="_on_limb_area_input_event"]

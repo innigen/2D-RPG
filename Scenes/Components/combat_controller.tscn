@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dl7ee8o08ju6p"]
+
+[ext_resource type="Script" uid="uid://nx5ht3y2jj02" path="res://Scenes/Components/combat_controller.gd" id="1_us73t"]
+
+[node name="CombatController" type="Node" unique_id=331131683]
+script = ExtResource("1_us73t")

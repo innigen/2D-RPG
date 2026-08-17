@@ -10,6 +10,8 @@ script = ExtResource("1_624dy")
 scale = Vector2(0.645, 0.645)
 centered = false
 
+[node name="CombatHUD" parent="." unique_id=43019002 instance=ExtResource("2_adgrf")]
+
 [node name="PlayerParty" type="Node2D" parent="." unique_id=693040441]
 
 [node name="MainPlayer" type="Marker2D" parent="PlayerParty" unique_id=1829317248]
@@ -19,7 +21,7 @@ position = Vector2(128, 648)
 position = Vector2(320, 648)
 
 [node name="ThirdMember" type="Marker2D" parent="PlayerParty" unique_id=615193271]
-position = Vector2(768, 648)
+position = Vector2(832, 648)
 
 [node name="FourthMember" type="Marker2D" parent="PlayerParty" unique_id=871382595]
 position = Vector2(1024, 648)
@@ -33,5 +35,3 @@ position = Vector2(576, 448)
 position = Vector2(576, 192)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=993623643]
-
-[node name="CombatHUD" parent="." unique_id=43019002 instance=ExtResource("2_adgrf")]

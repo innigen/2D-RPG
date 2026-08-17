@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://bsdmxpmv88k0"]
 
 [ext_resource type="Script" uid="uid://ba4yrg7dswui2" path="res://Scripts/combat_hud.gd" id="1_cm2kf"]
+[ext_resource type="Texture2D" uid="uid://dv7ja8xohlbxm" path="res://Characters/assets/MGs/Monster Girls Sprite Collection for Rpg Maker Mz-Mv/Faces/Jinn_girl_blush_face.png" id="2_s1req"]
+[ext_resource type="Texture2D" uid="uid://dv5njkd45jkab" path="res://Characters/assets/MGs/Monster Girls Sprite Collection for Rpg Maker Mz-Mv/Faces/Jinn_girl_angry_face.png" id="3_dhfua"]
 
 [node name="CombatHUD" type="CanvasLayer" unique_id=43019002]
 script = ExtResource("1_cm2kf")
+hide_ui_texture = ExtResource("3_dhfua")
+show_ui_texture = ExtResource("2_s1req")
 
 [node name="Interface" type="Control" parent="." unique_id=990191252]
 layout_mode = 3
@@ -12,8 +16,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="SelectedLimbName" type="RichTextLabel" parent="Interface" unique_id=1324614735]
+custom_maximum_size = Vector2(100, 100)
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -22,16 +28,21 @@ offset_left = -20.0
 offset_right = 20.0
 offset_bottom = 40.0
 grow_horizontal = 2
+fit_content = true
 scroll_active = false
 shortcut_keys_enabled = false
+vertical_alignment = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="Interface" unique_id=149269561]
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = 7
+anchor_left = 0.5
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
+offset_left = -112.5
 offset_top = -64.0
+offset_right = 112.5
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -40,15 +51,23 @@ layout_mode = 2
 
 [node name="Button" type="Button" parent="Interface/PanelContainer/HBoxContainer" unique_id=2111283076]
 layout_mode = 2
+text = "Attack"
 
 [node name="MenuButton" type="MenuButton" parent="Interface/PanelContainer/HBoxContainer" unique_id=1937594696]
 layout_mode = 2
+text = "Skills"
+item_count = 1
+popup/item_0/text = "test"
+popup/item_0/id = 0
 
 [node name="MenuButton2" type="MenuButton" parent="Interface/PanelContainer/HBoxContainer" unique_id=992032846]
 layout_mode = 2
+text = "Prayers
+"
 
 [node name="Button2" type="Button" parent="Interface/PanelContainer/HBoxContainer" unique_id=1715221446]
 layout_mode = 2
+text = "Flee"
 
 [node name="HideUI" type="TextureButton" parent="." unique_id=429327501]
 offset_right = 40.0
